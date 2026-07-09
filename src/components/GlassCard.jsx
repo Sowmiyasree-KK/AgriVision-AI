@@ -1,14 +1,13 @@
 import { motion } from 'framer-motion'
 
-export default function GlassCard({ children, className = '', delay = 0, onClick }) {
+export default function GlassCard({ children, className = '', delay = 0, onClick, noPad = false }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay }}
-      whileHover={{ y: -2, boxShadow: '0 8px 32px rgba(16,185,129,0.15)' }}
+      transition={{ duration: 0.3, delay, ease: [0.4, 0, 0.2, 1] }}
       onClick={onClick}
-      className={`glass rounded-2xl p-5 ${onClick ? 'cursor-pointer' : ''} ${className}`}
+      className={`glass rounded-2xl card-hover ${noPad ? '' : 'p-5'} ${onClick ? 'cursor-pointer' : ''} ${className}`}
     >
       {children}
     </motion.div>

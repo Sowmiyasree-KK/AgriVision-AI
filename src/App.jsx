@@ -1,10 +1,11 @@
 import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import Sidebar from './components/Sidebar'
+import Header from './components/Header'
 import Dashboard from './pages/Dashboard'
 import WeedDetection from './pages/WeedDetection'
 import WeedHeatmap from './pages/WeedHeatmap'
 import DroneSpray from './pages/DroneSpray'
-import SensorMonitoring from './pages/SensorMonitoring'
 import AIAnalytics from './pages/AIAnalytics'
 import Reports from './pages/Reports'
 
@@ -13,7 +14,6 @@ const pages = {
   detection: WeedDetection,
   heatmap: WeedHeatmap,
   drone: DroneSpray,
-  sensors: SensorMonitoring,
   analytics: AIAnalytics,
   reports: Reports,
 }
@@ -31,12 +31,23 @@ export default function App() {
         open={sidebarOpen}
         setOpen={setSidebarOpen}
       />
-      <main
-        className="flex-1 overflow-y-auto transition-all duration-300"
-        style={{ marginLeft: sidebarOpen ? 0 : 0 }}
-      >
-        <PageComponent />
-      </main>
+      <div className="flex flex-col flex-1 overflow-hidden">
+        <Header sidebarOpen={sidebarOpen} />
+        <main className="flex-1 overflow-y-auto">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activePage}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: [0.4, 0, 0.2, 1] }}
+              className="h-full"
+            >
+              <PageComponent />
+            </motion.div>
+          </AnimatePresence>
+        </main>
+      </div>
     </div>
   )
 }

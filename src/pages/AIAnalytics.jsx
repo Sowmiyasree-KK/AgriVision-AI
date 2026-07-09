@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import {
   AreaChart, Area, BarChart, Bar, LineChart, Line, RadarChart, Radar,
   PolarGrid, PolarAngleAxis, XAxis, YAxis, CartesianGrid, Tooltip,
-  ResponsiveContainer, PolarRadiusAxis
+  ResponsiveContainer, PolarRadiusAxis, Legend
 } from 'recharts'
 import { BarChart3 } from 'lucide-react'
 import GlassCard from '../components/GlassCard'
@@ -13,13 +13,13 @@ const detectionTrend = [
   { week: 'W2', weeds: 155, healthy: 845 },
   { week: 'W3', weeds: 210, healthy: 790 },
   { week: 'W4', weeds: 130, healthy: 870 },
-  { week: 'W5', weeds: 95, healthy: 905 },
-  { week: 'W6', weeds: 75, healthy: 925 },
+  { week: 'W5', weeds: 95,  healthy: 905 },
+  { week: 'W6', weeds: 75,  healthy: 925 },
 ]
 
 const accuracyData = Array.from({ length: 10 }, (_, i) => ({
   model: `Run ${i + 1}`,
-  accuracy: 90 + Math.random() * 8,
+  accuracy: parseFloat((91 + Math.sin(i * 1.2) * 3 + i * 0.4).toFixed(1)),
 }))
 
 const sprayEff = [
@@ -32,123 +32,150 @@ const sprayEff = [
 ]
 
 const cropHealth = [
-  { subject: 'Growth Rate', value: 85 },
-  { subject: 'Leaf Health', value: 78 },
+  { subject: 'Growth Rate',   value: 85 },
+  { subject: 'Leaf Health',   value: 78 },
   { subject: 'Root Strength', value: 72 },
-  { subject: 'Yield Forecast', value: 88 },
-  { subject: 'Disease Resist.', value: 65 },
-  { subject: 'Water Uptake', value: 80 },
+  { subject: 'Yield Forecast',value: 88 },
+  { subject: 'Disease Res.',  value: 65 },
+  { subject: 'Water Uptake',  value: 80 },
 ]
 
-const weedGrowth = Array.from({ length: 7 }, (_, i) => ({
-  day: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i],
-  growth: [12, 18, 15, 22, 8, 6, 10][i],
-}))
+const weedGrowth = [
+  { day: 'Mon', growth: 12 },
+  { day: 'Tue', growth: 18 },
+  { day: 'Wed', growth: 15 },
+  { day: 'Thu', growth: 22 },
+  { day: 'Fri', growth: 8 },
+  { day: 'Sat', growth: 6 },
+  { day: 'Sun', growth: 10 },
+]
 
-const ttStyle = { background: '#0B3D2E', border: '1px solid #10b981', borderRadius: 12 }
+const tt = {
+  contentStyle: {
+    background: 'rgba(4,14,10,0.95)',
+    border: '1px solid rgba(16,185,129,0.2)',
+    borderRadius: 10,
+    fontSize: 12,
+  },
+  itemStyle: { color: '#e2e8f0' },
+  labelStyle: { color: '#10b981' },
+}
+
+function ChartTitle({ children }) {
+  return <p className="text-white font-semibold text-sm mb-4">{children}</p>
+}
 
 export default function AIAnalytics() {
   return (
-    <div className="p-6 min-h-screen">
+    <div className="p-6 space-y-4">
       <PageHeader
         title="AI Analytics"
-        subtitle="Model performance and field intelligence"
+        subtitle="Model performance, field intelligence & crop insights"
         icon={BarChart3}
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Weed Detection Trend */}
-        <GlassCard delay={0.05}>
-          <h3 className="text-white font-semibold mb-4">Weekly Weed vs Healthy Crop</h3>
-          <ResponsiveContainer width="100%" height={220}>
-            <AreaChart data={detectionTrend}>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        {/* Weed vs Healthy Trend */}
+        <GlassCard delay={0.04}>
+          <ChartTitle>Weekly Weed vs Healthy Crop</ChartTitle>
+          <ResponsiveContainer width="100%" height={210}>
+            <AreaChart data={detectionTrend} margin={{ top: 2, right: 4, left: -20, bottom: 0 }}>
               <defs>
-                <linearGradient id="healthyG" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#10b981" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
+                <linearGradient id="hG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%"   stopColor="#10b981" stopOpacity={0.3} />
+                  <stop offset="100%" stopColor="#10b981" stopOpacity={0} />
                 </linearGradient>
-                <linearGradient id="weedG" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#ef4444" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#ef4444" stopOpacity={0} />
+                <linearGradient id="wG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%"   stopColor="#ef4444" stopOpacity={0.25} />
+                  <stop offset="100%" stopColor="#ef4444" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(16,185,129,0.1)" />
-              <XAxis dataKey="week" tick={{ fill: '#6b7280', fontSize: 11 }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fill: '#6b7280', fontSize: 11 }} axisLine={false} tickLine={false} />
-              <Tooltip contentStyle={ttStyle} itemStyle={{ color: '#e2e8f0' }} />
-              <Area type="monotone" dataKey="healthy" stroke="#10b981" fill="url(#healthyG)" strokeWidth={2} name="Healthy" />
-              <Area type="monotone" dataKey="weeds" stroke="#ef4444" fill="url(#weedG)" strokeWidth={2} name="Weeds" />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(16,185,129,0.07)" />
+              <XAxis dataKey="week" tick={{ fill: '#4b7a5f', fontSize: 11 }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fill: '#4b7a5f', fontSize: 11 }} axisLine={false} tickLine={false} />
+              <Tooltip {...tt} />
+              <Legend wrapperStyle={{ fontSize: 11, paddingTop: 8 }} />
+              <Area type="monotone" dataKey="healthy" name="Healthy" stroke="#10b981" fill="url(#hG)" strokeWidth={2} />
+              <Area type="monotone" dataKey="weeds"   name="Weeds"   stroke="#ef4444" fill="url(#wG)" strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
         </GlassCard>
 
         {/* Detection Accuracy */}
-        <GlassCard delay={0.1}>
-          <h3 className="text-white font-semibold mb-4">Detection Accuracy per Run</h3>
-          <ResponsiveContainer width="100%" height={220}>
-            <LineChart data={accuracyData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(16,185,129,0.1)" />
-              <XAxis dataKey="model" tick={{ fill: '#6b7280', fontSize: 10 }} axisLine={false} tickLine={false} />
-              <YAxis domain={[88, 100]} tick={{ fill: '#6b7280', fontSize: 10 }} axisLine={false} tickLine={false} />
-              <Tooltip contentStyle={ttStyle} itemStyle={{ color: '#e2e8f0' }} formatter={v => `${v.toFixed(1)}%`} />
+        <GlassCard delay={0.08}>
+          <ChartTitle>Detection Accuracy per Run</ChartTitle>
+          <ResponsiveContainer width="100%" height={210}>
+            <LineChart data={accuracyData} margin={{ top: 2, right: 4, left: -20, bottom: 0 }}>
+              <defs>
+                <linearGradient id="accGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%"   stopColor="#6366f1" />
+                  <stop offset="100%" stopColor="#a78bfa" />
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(16,185,129,0.07)" />
+              <XAxis dataKey="model" tick={{ fill: '#4b7a5f', fontSize: 10 }} axisLine={false} tickLine={false} />
+              <YAxis domain={[88, 100]} tick={{ fill: '#4b7a5f', fontSize: 10 }} axisLine={false} tickLine={false} />
+              <Tooltip {...tt} formatter={v => `${v}%`} />
               <Line
-                type="monotone" dataKey="accuracy" stroke="#6366f1" strokeWidth={2.5}
-                dot={{ fill: '#6366f1', r: 4 }} name="Accuracy %"
+                type="monotone" dataKey="accuracy" name="Accuracy %"
+                stroke="url(#accGrad)" strokeWidth={2.5}
+                dot={{ fill: '#6366f1', r: 3.5, strokeWidth: 0 }}
+                activeDot={{ r: 5, fill: '#a78bfa', strokeWidth: 0 }}
               />
             </LineChart>
           </ResponsiveContainer>
         </GlassCard>
 
         {/* Spray Efficiency */}
-        <GlassCard delay={0.15}>
-          <h3 className="text-white font-semibold mb-4">Spray Efficiency by Zone</h3>
-          <ResponsiveContainer width="100%" height={220}>
-            <BarChart data={sprayEff} barSize={28}>
+        <GlassCard delay={0.12}>
+          <ChartTitle>Spray Efficiency by Zone</ChartTitle>
+          <ResponsiveContainer width="100%" height={210}>
+            <BarChart data={sprayEff} barSize={28} margin={{ top: 2, right: 4, left: -20, bottom: 0 }}>
               <defs>
-                <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#10b981" />
-                  <stop offset="100%" stopColor="#059669" />
+                <linearGradient id="bG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%"   stopColor="#10b981" stopOpacity={1} />
+                  <stop offset="100%" stopColor="#059669" stopOpacity={0.8} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(16,185,129,0.1)" vertical={false} />
-              <XAxis dataKey="zone" tick={{ fill: '#6b7280', fontSize: 12 }} axisLine={false} tickLine={false} />
-              <YAxis domain={[60, 100]} tick={{ fill: '#6b7280', fontSize: 11 }} axisLine={false} tickLine={false} />
-              <Tooltip contentStyle={ttStyle} itemStyle={{ color: '#e2e8f0' }} formatter={v => `${v}%`} />
-              <Bar dataKey="efficiency" name="Efficiency %" radius={[6,6,0,0]} fill="url(#barGrad)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(16,185,129,0.07)" vertical={false} />
+              <XAxis dataKey="zone" tick={{ fill: '#4b7a5f', fontSize: 12 }} axisLine={false} tickLine={false} />
+              <YAxis domain={[60, 100]} tick={{ fill: '#4b7a5f', fontSize: 11 }} axisLine={false} tickLine={false} />
+              <Tooltip {...tt} formatter={v => `${v}%`} />
+              <Bar dataKey="efficiency" name="Efficiency %" radius={[6,6,0,0]} fill="url(#bG)" />
             </BarChart>
           </ResponsiveContainer>
         </GlassCard>
 
         {/* Crop Health Radar */}
-        <GlassCard delay={0.2}>
-          <h3 className="text-white font-semibold mb-4">Crop Health Score</h3>
-          <ResponsiveContainer width="100%" height={220}>
+        <GlassCard delay={0.16}>
+          <ChartTitle>Crop Health Score</ChartTitle>
+          <ResponsiveContainer width="100%" height={210}>
             <RadarChart cx="50%" cy="50%" outerRadius="70%" data={cropHealth}>
-              <PolarGrid stroke="rgba(16,185,129,0.15)" />
-              <PolarAngleAxis dataKey="subject" tick={{ fill: '#6b7280', fontSize: 10 }} />
-              <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fill: '#6b7280', fontSize: 9 }} />
-              <Radar name="Health" dataKey="value" stroke="#10b981" fill="#10b981" fillOpacity={0.2} strokeWidth={2} />
-              <Tooltip contentStyle={ttStyle} itemStyle={{ color: '#e2e8f0' }} />
+              <PolarGrid stroke="rgba(16,185,129,0.12)" />
+              <PolarAngleAxis dataKey="subject" tick={{ fill: '#4b7a5f', fontSize: 10 }} />
+              <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fill: '#4b7a5f', fontSize: 9 }} />
+              <Radar name="Score" dataKey="value" stroke="#10b981" fill="#10b981" fillOpacity={0.15} strokeWidth={2} />
+              <Tooltip {...tt} />
             </RadarChart>
           </ResponsiveContainer>
         </GlassCard>
 
-        {/* Weekly Weed Growth */}
-        <GlassCard className="lg:col-span-2" delay={0.25}>
-          <h3 className="text-white font-semibold mb-4">Daily Weed Growth Rate (This Week)</h3>
-          <ResponsiveContainer width="100%" height={180}>
-            <BarChart data={weedGrowth} barSize={36}>
+        {/* Weed Growth — full width */}
+        <GlassCard className="lg:col-span-2" delay={0.2}>
+          <ChartTitle>Daily Weed Growth Rate (This Week)</ChartTitle>
+          <ResponsiveContainer width="100%" height={170}>
+            <BarChart data={weedGrowth} barSize={34} margin={{ top: 2, right: 4, left: -20, bottom: 0 }}>
               <defs>
-                <linearGradient id="growthGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#f59e0b" />
-                  <stop offset="100%" stopColor="#d97706" />
+                <linearGradient id="growG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%"   stopColor="#f59e0b" stopOpacity={1} />
+                  <stop offset="100%" stopColor="#d97706" stopOpacity={0.8} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(16,185,129,0.1)" vertical={false} />
-              <XAxis dataKey="day" tick={{ fill: '#6b7280', fontSize: 12 }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fill: '#6b7280', fontSize: 11 }} axisLine={false} tickLine={false} />
-              <Tooltip contentStyle={ttStyle} itemStyle={{ color: '#e2e8f0' }} />
-              <Bar dataKey="growth" name="Growth (cm/day)" radius={[8,8,0,0]} fill="url(#growthGrad)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(16,185,129,0.07)" vertical={false} />
+              <XAxis dataKey="day" tick={{ fill: '#4b7a5f', fontSize: 12 }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fill: '#4b7a5f', fontSize: 11 }} axisLine={false} tickLine={false} />
+              <Tooltip {...tt} formatter={v => `${v} cm/day`} />
+              <Bar dataKey="growth" name="Growth (cm/day)" radius={[8,8,0,0]} fill="url(#growG)" />
             </BarChart>
           </ResponsiveContainer>
         </GlassCard>
