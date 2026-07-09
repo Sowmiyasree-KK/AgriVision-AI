@@ -24,7 +24,7 @@ export default function App() {
   const PageComponent = pages[activePage]
 
   return (
-    <div className="flex h-screen overflow-hidden grid-bg">
+    <div className="flex h-screen overflow-hidden grid-bg bg-app">
       <Sidebar
         activePage={activePage}
         setActivePage={setActivePage}

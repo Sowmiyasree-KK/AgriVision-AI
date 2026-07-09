@@ -11,221 +11,215 @@ import StatCard from '../components/StatCard'
 import GlassCard from '../components/GlassCard'
 import PageHeader from '../components/PageHeader'
 
+const C = { accent: '#22C55E', blue: '#38BDF8', warn: '#F59E0B', danger: '#EF4444', purple: '#A78BFA', cyan: '#06B6D4', text: '#F8FAFC', muted: '#94A3B8' }
+
 const weeklyData = [
-  { day: 'Mon', weeds: 42 },
-  { day: 'Tue', weeds: 38 },
-  { day: 'Wed', weeds: 55 },
-  { day: 'Thu', weeds: 31 },
-  { day: 'Fri', weeds: 47 },
-  { day: 'Sat', weeds: 29 },
-  { day: 'Sun', weeds: 22 },
+  { day: 'Mon', weeds: 42 }, { day: 'Tue', weeds: 38 }, { day: 'Wed', weeds: 55 },
+  { day: 'Thu', weeds: 31 }, { day: 'Fri', weeds: 47 }, { day: 'Sat', weeds: 29 }, { day: 'Sun', weeds: 22 },
 ]
-
 const pieData = [
-  { name: 'Healthy',       value: 78, color: '#10b981' },
-  { name: 'Weed Infested', value: 14, color: '#f59e0b' },
-  { name: 'Critical',      value: 8,  color: '#ef4444' },
+  { name: 'Healthy', value: 78, color: '#22C55E' },
+  { name: 'Weed Infested', value: 14, color: '#F59E0B' },
+  { name: 'Critical', value: 8, color: '#EF4444' },
 ]
-
 const timeline = [
-  { time: '08:45 AM', event: 'AI scan completed — Field A',          type: 'success', icon: CheckCircle },
-  { time: '09:12 AM', event: 'High weed density detected — Zone 3',  type: 'warning', icon: AlertTriangle },
-  { time: '10:30 AM', event: 'Drone spray initiated — Field B',       type: 'info',    icon: Droplets },
-  { time: '11:05 AM', event: 'Sensor data updated — All zones',       type: 'success', icon: CheckCircle },
-  { time: '01:20 PM', event: 'Report generated successfully',         type: 'success', icon: CheckCircle },
+  { time: '08:45 AM', event: 'AI scan completed — Field A',         type: 'success', icon: CheckCircle },
+  { time: '09:12 AM', event: 'High weed density detected — Zone 3', type: 'warning', icon: AlertTriangle },
+  { time: '10:30 AM', event: 'Drone spray initiated — Field B',      type: 'info',    icon: Droplets },
+  { time: '11:05 AM', event: 'Sensor data updated — All zones',      type: 'success', icon: CheckCircle },
+  { time: '01:20 PM', event: 'Report generated successfully',        type: 'success', icon: CheckCircle },
 ]
 
-const ttStyle = {
-  background: 'rgba(4,14,10,0.95)',
-  border: '1px solid rgba(16,185,129,0.25)',
-  borderRadius: 10,
-  fontSize: 12,
+const tt = {
+  contentStyle: { background: 'rgba(7,27,42,0.97)', border: '1px solid rgba(56,189,248,0.2)', borderRadius: 10, fontSize: 12 },
+  itemStyle: { color: '#e2e8f0' },
+  labelStyle: { color: '#38BDF8' },
 }
 
 export default function Dashboard() {
   return (
-    <div className="p-6 space-y-5">
-      {/* Hero Banner */}
+    <div className="p-5 space-y-5">
+      {/* ── Hero banner ── */}
       <motion.div
-        initial={{ opacity: 0, y: 10 }}
+        initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35 }}
-        className="relative rounded-2xl overflow-hidden px-7 py-6"
+        transition={{ duration: 0.38 }}
+        className="relative overflow-hidden px-7 py-6"
         style={{
-          background: 'linear-gradient(120deg, #071f15 0%, #0a3324 35%, #063320 65%, #050d0a 100%)',
-          border: '1px solid rgba(16,185,129,0.14)',
-          boxShadow: '0 4px 32px rgba(0,0,0,0.4)',
+          borderRadius: 20,
+          background: 'linear-gradient(120deg, #0a2540 0%, #0e2d4a 40%, #091e35 80%, #071B2A 100%)',
+          border: '1px solid rgba(56,189,248,0.16)',
+          boxShadow: '0 8px 40px rgba(0,0,0,0.5)',
         }}
       >
-        {/* decorative orbs */}
-        <div className="absolute top-0 left-1/3 w-64 h-64 rounded-full opacity-[0.07] blur-3xl pointer-events-none"
-          style={{ background: '#10b981', transform: 'translateY(-50%)' }} />
-        <div className="absolute bottom-0 right-1/4 w-48 h-48 rounded-full opacity-[0.05] blur-3xl pointer-events-none"
-          style={{ background: '#34d399', transform: 'translateY(40%)' }} />
+        {/* orbs */}
+        <div className="absolute top-0 left-1/4 w-80 h-80 rounded-full blur-3xl pointer-events-none"
+          style={{ background: 'rgba(56,189,248,0.07)', transform: 'translateY(-60%)' }} />
+        <div className="absolute bottom-0 right-1/3 w-56 h-56 rounded-full blur-3xl pointer-events-none"
+          style={{ background: 'rgba(34,197,94,0.06)', transform: 'translateY(50%)' }} />
+        {/* crop line pattern */}
+        <div className="absolute inset-0 opacity-[0.025] pointer-events-none"
+          style={{
+            backgroundImage: 'repeating-linear-gradient(0deg, #38BDF8 0, #38BDF8 1px, transparent 0, transparent 28px)',
+          }} />
 
         <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="section-title">AI-Powered Precision Agriculture</span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full badge-success font-medium">ACTIVE</span>
+              <span className="section-title" style={{ color: '#38BDF8', opacity: 0.9 }}>AI-Powered Precision Agriculture</span>
+              <span className="text-[10px] px-2 py-0.5 rounded-full badge-success font-semibold">ACTIVE</span>
             </div>
-            <h1 className="text-3xl font-black text-white tracking-tight glow-text">
-              WEEDWISE <span className="text-emerald-400">AI</span>
+            <h1 className="text-3xl font-black tracking-tight glow-text-g" style={{ color: '#F8FAFC', letterSpacing: '-0.03em' }}>
+              WEEDWISE <span style={{ color: '#22C55E' }}>AI</span>
             </h1>
-            <p className="text-emerald-700 text-sm mt-1">Smart Weed Detection & Crop Monitoring Dashboard</p>
+            <p className="text-sm mt-1.5" style={{ color: '#475569' }}>Smart Weed Detection & Crop Monitoring Dashboard</p>
           </div>
-
           <div className="hidden md:flex items-center gap-6 flex-shrink-0">
             <div className="text-center">
-              <div className="text-2xl font-black text-emerald-400 glow-text tabular-nums">97.3%</div>
+              <div className="text-2xl font-black tabular-nums" style={{ color: '#22C55E', textShadow: '0 0 20px rgba(34,197,94,0.5)' }}>97.3%</div>
               <div className="section-title mt-1">Accuracy</div>
             </div>
-            <div className="w-px h-10 bg-emerald-900" />
+            <div className="w-px h-10" style={{ background: 'rgba(56,189,248,0.15)' }} />
             <div className="text-center">
-              <div className="text-2xl font-black text-white tabular-nums">1,247</div>
+              <div className="text-2xl font-black tabular-nums" style={{ color: '#F8FAFC' }}>1,247</div>
               <div className="section-title mt-1">Weeds Found</div>
             </div>
-            <div className="w-px h-10 bg-emerald-900" />
+            <div className="w-px h-10" style={{ background: 'rgba(56,189,248,0.15)' }} />
             <div className="text-center">
-              <div className="flex items-center justify-center gap-1.5">
+              <div className="flex items-center justify-center gap-1.5 mb-1">
                 <div className="dot-pulse" />
-                <span className="text-emerald-300 font-bold text-sm">Online</span>
+                <span className="font-bold text-sm" style={{ color: '#22C55E' }}>Online</span>
               </div>
-              <div className="section-title mt-1">System</div>
+              <div className="section-title">System</div>
             </div>
           </div>
         </div>
       </motion.div>
 
-      {/* Stat Cards */}
+      {/* ── Stat Cards ── */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        <StatCard icon={Leaf}       label="Field Area"      value="248"   unit="ac"   color="#10b981" trend={2.1}  delay={0.04} />
-        <StatCard icon={Bug}        label="Weeds Detected"  value="1,247" unit=""     color="#f59e0b" trend={-8.3} delay={0.07} />
-        <StatCard icon={Target}     label="Accuracy"        value="97.3"  unit="%"    color="#6366f1" trend={1.2}  delay={0.10} />
-        <StatCard icon={Droplets}   label="Spray Efficiency" value="94.1" unit="%"    color="#0ea5e9" trend={3.4}  delay={0.13} />
-        <StatCard icon={Sprout}     label="Healthy Crop"    value="78"    unit="%"    color="#22c55e" trend={5.1}  delay={0.16} />
-        <StatCard icon={Zap}        label="Zones Scanned"   value="12"    unit="/14"  color="#a78bfa" trend={0}    delay={0.19} />
+        <StatCard icon={Leaf}     label="Field Area"       value="248"   unit="ac"  color={C.accent}  trend={2.1}  delay={0.04} />
+        <StatCard icon={Bug}      label="Weeds Detected"   value="1,247" unit=""    color={C.warn}    trend={-8.3} delay={0.07} />
+        <StatCard icon={Target}   label="Accuracy"         value="97.3"  unit="%"   color={C.purple}  trend={1.2}  delay={0.10} />
+        <StatCard icon={Droplets} label="Spray Efficiency" value="94.1"  unit="%"   color={C.blue}    trend={3.4}  delay={0.13} />
+        <StatCard icon={Sprout}   label="Healthy Crop"     value="78"    unit="%"   color={C.accent}  trend={5.1}  delay={0.16} />
+        <StatCard icon={Zap}      label="Zones Scanned"    value="12"    unit="/14" color="#A78BFA"   trend={0}    delay={0.19} />
       </div>
 
-      {/* Row 2: Chart + Pie */}
+      {/* ── Chart row ── */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <GlassCard className="lg:col-span-2" delay={0.12}>
+        <GlassCard className="lg:col-span-2" delay={0.1}>
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-emerald-400" />
-              <span className="text-white font-semibold text-sm">Weekly Detection Trend</span>
+              <TrendingUp className="w-4 h-4" style={{ color: '#38BDF8' }} />
+              <span className="card-title">Weekly Detection Trend</span>
             </div>
-            <span className="text-[11px] text-emerald-700 bg-emerald-900/30 px-2.5 py-1 rounded-lg">Last 7 days</span>
+            <span className="text-[11px] px-2.5 py-1 rounded-lg"
+              style={{ background: 'rgba(56,189,248,0.08)', border: '1px solid rgba(56,189,248,0.14)', color: '#64748b' }}>
+              Last 7 days
+            </span>
           </div>
-          <ResponsiveContainer width="100%" height={190}>
-            <AreaChart data={weeklyData} margin={{ top: 2, right: 4, left: -20, bottom: 0 }}>
+          <ResponsiveContainer width="100%" height={185}>
+            <AreaChart data={weeklyData} margin={{ top: 2, right: 4, left: -22, bottom: 0 }}>
               <defs>
-                <linearGradient id="weedGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%"   stopColor="#10b981" stopOpacity={0.35} />
-                  <stop offset="100%" stopColor="#10b981" stopOpacity={0} />
+                <linearGradient id="wG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%"   stopColor="#38BDF8" stopOpacity={0.3} />
+                  <stop offset="100%" stopColor="#38BDF8" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(16,185,129,0.07)" />
-              <XAxis dataKey="day" tick={{ fill: '#4b7a5f', fontSize: 11 }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fill: '#4b7a5f', fontSize: 11 }} axisLine={false} tickLine={false} />
-              <Tooltip contentStyle={ttStyle} labelStyle={{ color: '#10b981' }} itemStyle={{ color: '#e2e8f0' }} />
-              <Area
-                type="monotone" dataKey="weeds" name="Weeds"
-                stroke="#10b981" strokeWidth={2} fill="url(#weedGrad)"
-                dot={{ fill: '#10b981', r: 3, strokeWidth: 0 }}
-                activeDot={{ r: 5, fill: '#10b981', strokeWidth: 0 }}
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(56,189,248,0.07)" />
+              <XAxis dataKey="day" tick={{ fill: '#475569', fontSize: 11 }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fill: '#475569', fontSize: 11 }} axisLine={false} tickLine={false} />
+              <Tooltip {...tt} />
+              <Area type="monotone" dataKey="weeds" name="Weeds"
+                stroke="#38BDF8" strokeWidth={2.5} fill="url(#wG)"
+                dot={{ fill: '#38BDF8', r: 3.5, strokeWidth: 0 }}
+                activeDot={{ r: 5, fill: '#7dd3fc', strokeWidth: 0 }}
               />
             </AreaChart>
           </ResponsiveContainer>
         </GlassCard>
 
-        <GlassCard delay={0.16}>
+        <GlassCard delay={0.14}>
           <div className="flex items-center gap-2 mb-4">
-            <Sprout className="w-4 h-4 text-emerald-400" />
-            <span className="text-white font-semibold text-sm">Field Health</span>
+            <Sprout className="w-4 h-4" style={{ color: '#22C55E' }} />
+            <span className="card-title">Field Health</span>
           </div>
           <ResponsiveContainer width="100%" height={140}>
             <PieChart>
-              <Pie
-                data={pieData} cx="50%" cy="50%"
-                innerRadius={40} outerRadius={62}
-                paddingAngle={3} dataKey="value"
-                strokeWidth={0}
-              >
-                {pieData.map((entry, i) => <Cell key={i} fill={entry.color} />)}
+              <Pie data={pieData} cx="50%" cy="50%" innerRadius={38} outerRadius={60}
+                paddingAngle={4} dataKey="value" strokeWidth={0}>
+                {pieData.map((e, i) => <Cell key={i} fill={e.color} />)}
               </Pie>
-              <Tooltip contentStyle={ttStyle} itemStyle={{ color: '#e2e8f0' }} />
+              <Tooltip {...tt} />
             </PieChart>
           </ResponsiveContainer>
-          <div className="space-y-2 mt-2">
+          <div className="space-y-2 mt-3">
             {pieData.map(d => (
               <div key={d.name} className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full" style={{ background: d.color }} />
-                  <span className="text-emerald-600 text-xs">{d.name}</span>
+                  <span className="text-xs" style={{ color: C.muted }}>{d.name}</span>
                 </div>
-                <span className="text-white text-xs font-semibold tabular-nums">{d.value}%</span>
+                <span className="text-xs font-semibold tabular-nums" style={{ color: C.text }}>{d.value}%</span>
               </div>
             ))}
           </div>
         </GlassCard>
       </div>
 
-      {/* Row 3: Weather + Field Status + Timeline */}
+      {/* ── Bottom row ── */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         {/* Weather */}
-        <GlassCard delay={0.18}>
+        <GlassCard delay={0.17}>
           <div className="flex items-center gap-2 mb-4">
-            <Cloud className="w-4 h-4 text-emerald-400" />
-            <span className="text-white font-semibold text-sm">Weather Conditions</span>
+            <Cloud className="w-4 h-4" style={{ color: '#38BDF8' }} />
+            <span className="card-title">Weather Conditions</span>
           </div>
           <div className="flex items-center gap-4 mb-4">
-            <div className="text-4xl font-black text-white">28°</div>
+            <div className="text-4xl font-black" style={{ color: C.text }}>28°</div>
             <div>
-              <p className="text-emerald-300 font-medium text-sm">Partly Cloudy</p>
-              <p className="text-emerald-700 text-xs">Ludhiana, Punjab</p>
+              <p className="font-medium text-sm" style={{ color: '#7dd3fc' }}>Partly Cloudy</p>
+              <p className="text-xs mt-0.5" style={{ color: '#475569' }}>Ludhiana, Punjab</p>
             </div>
           </div>
           <div className="grid grid-cols-3 gap-2">
             {[
-              { icon: Thermometer, label: 'Humidity',  value: '62%' },
-              { icon: Wind,        label: 'Wind',      value: '12 km/h' },
-              { icon: Droplets,    label: 'Rain',      value: '20%' },
+              { icon: Thermometer, label: 'Humidity', value: '62%' },
+              { icon: Wind,        label: 'Wind',     value: '12 km/h' },
+              { icon: Droplets,    label: 'Rain',     value: '20%' },
             ].map(w => (
-              <div key={w.label}
-                className="rounded-xl p-2.5 text-center"
-                style={{ background: 'rgba(16,185,129,0.06)', border: '1px solid rgba(16,185,129,0.1)' }}
-              >
-                <w.icon className="w-3.5 h-3.5 text-emerald-500 mx-auto mb-1" />
-                <p className="text-white text-xs font-semibold">{w.value}</p>
-                <p className="text-emerald-700 text-[10px]">{w.label}</p>
+              <div key={w.label} className="rounded-xl p-2.5 text-center"
+                style={{ background: 'rgba(56,189,248,0.06)', border: '1px solid rgba(56,189,248,0.1)' }}>
+                <w.icon className="mx-auto mb-1" style={{ width: 13, height: 13, color: '#38BDF8' }} />
+                <p className="text-xs font-semibold" style={{ color: C.text }}>{w.value}</p>
+                <p className="text-[10px]" style={{ color: '#475569' }}>{w.label}</p>
               </div>
             ))}
           </div>
         </GlassCard>
 
         {/* Field Status */}
-        <GlassCard delay={0.21}>
-          <span className="text-white font-semibold text-sm block mb-4">Field Status</span>
-          <div className="space-y-3">
+        <GlassCard delay={0.2}>
+          <span className="card-title block mb-4">Field Status</span>
+          <div className="space-y-3.5">
             {[
-              { field: 'Field A — North', status: 'Healthy',   pct: 92, c: '#10b981' },
-              { field: 'Field B — South', status: 'Moderate',  pct: 68, c: '#f59e0b' },
-              { field: 'Field C — East',  status: 'Attention', pct: 41, c: '#ef4444' },
-              { field: 'Field D — West',  status: 'Healthy',   pct: 87, c: '#10b981' },
+              { field: 'Field A — North', status: 'Healthy',   pct: 92, c: '#22C55E' },
+              { field: 'Field B — South', status: 'Moderate',  pct: 68, c: '#F59E0B' },
+              { field: 'Field C — East',  status: 'Attention', pct: 41, c: '#EF4444' },
+              { field: 'Field D — West',  status: 'Healthy',   pct: 87, c: '#22C55E' },
             ].map(f => (
               <div key={f.field}>
                 <div className="flex justify-between text-xs mb-1.5">
-                  <span className="text-emerald-300">{f.field}</span>
-                  <span className="font-medium" style={{ color: f.c }}>{f.status}</span>
+                  <span style={{ color: '#94A3B8' }}>{f.field}</span>
+                  <span className="font-semibold" style={{ color: f.c }}>{f.status}</span>
                 </div>
-                <div className="h-1 bg-emerald-900/40 rounded-full overflow-hidden">
-                  <motion.div
+                <div className="progress-track h-1.5">
+                  <motion.div className="h-full progress-fill"
                     initial={{ width: 0 }}
                     animate={{ width: `${f.pct}%` }}
-                    transition={{ duration: 1.1, delay: 0.5, ease: 'easeOut' }}
-                    className="h-full rounded-full"
-                    style={{ background: f.c }}
+                    transition={{ duration: 1.2, delay: 0.5, ease: 'easeOut' }}
+                    style={{ background: `linear-gradient(90deg, ${f.c}cc, ${f.c})` }}
                   />
                 </div>
               </div>
@@ -234,32 +228,31 @@ export default function Dashboard() {
         </GlassCard>
 
         {/* Timeline */}
-        <GlassCard delay={0.24}>
+        <GlassCard delay={0.23}>
           <div className="flex items-center gap-2 mb-4">
-            <Clock className="w-4 h-4 text-emerald-400" />
-            <span className="text-white font-semibold text-sm">Recent Activity</span>
+            <Clock className="w-4 h-4" style={{ color: '#38BDF8' }} />
+            <span className="card-title">Recent Activity</span>
           </div>
           <div className="space-y-3">
             {timeline.map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: -8 }}
-                animate={{ opacity: 1, x: 0 }}
+              <motion.div key={i}
+                initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.4 + i * 0.06 }}
                 className="flex gap-2.5 items-start"
               >
-                <div className={`flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center mt-0.5 ${
-                  item.type === 'success' ? 'bg-emerald-500/15' :
-                  item.type === 'warning' ? 'bg-yellow-500/15' : 'bg-blue-500/15'
-                }`}>
-                  <item.icon className={`w-2.5 h-2.5 ${
-                    item.type === 'success' ? 'text-emerald-400' :
-                    item.type === 'warning' ? 'text-yellow-400' : 'text-blue-400'
-                  }`} />
+                <div className="flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center mt-0.5"
+                  style={{
+                    background: item.type === 'success' ? 'rgba(34,197,94,0.12)' :
+                                item.type === 'warning' ? 'rgba(245,158,11,0.12)' : 'rgba(56,189,248,0.12)',
+                  }}>
+                  <item.icon style={{
+                    width: 10, height: 10,
+                    color: item.type === 'success' ? '#22C55E' : item.type === 'warning' ? '#F59E0B' : '#38BDF8',
+                  }} />
                 </div>
                 <div>
-                  <p className="text-emerald-200 text-[11px] leading-tight">{item.event}</p>
-                  <p className="text-emerald-800 text-[10px] mt-0.5">{item.time}</p>
+                  <p className="text-[11px] leading-tight" style={{ color: '#CBD5E1' }}>{item.event}</p>
+                  <p className="text-[10px] mt-0.5" style={{ color: '#334155' }}>{item.time}</p>
                 </div>
               </motion.div>
             ))}
@@ -267,8 +260,7 @@ export default function Dashboard() {
         </GlassCard>
       </div>
 
-      {/* Footer */}
-      <p className="text-center text-emerald-900 text-[11px] pt-1 pb-3">
+      <p className="text-center text-[11px] pt-1 pb-3" style={{ color: '#1e3a52' }}>
         WEEDWISE AI © 2026 | AI for Sustainable Precision Agriculture
       </p>
     </div>

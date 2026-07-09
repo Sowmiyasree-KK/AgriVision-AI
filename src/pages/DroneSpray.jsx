@@ -30,10 +30,10 @@ function buildPath(points) {
 const sprayPath = buildPath([...weedPoints])
 
 const specs = [
-  { icon: Route,    label: 'Total Spray Distance',   value: '1.24 km',  color: '#10b981' },
-  { icon: Droplets, label: 'Herbicide Required',       value: '3.7 L',    color: '#0ea5e9' },
-  { icon: Gauge,    label: 'Coverage',                 value: '94.6%',   color: '#6366f1' },
-  { icon: Clock,    label: 'Est. Flight Time',         value: '18 min',  color: '#f59e0b' },
+  { icon: Route,    label: 'Total Spray Distance', value: '1.24 km', color: '#22C55E' },
+  { icon: Droplets, label: 'Herbicide Required',    value: '3.7 L',   color: '#38BDF8' },
+  { icon: Gauge,    label: 'Coverage',              value: '94.6%',   color: '#A78BFA' },
+  { icon: Clock,    label: 'Est. Flight Time',      value: '18 min',  color: '#F59E0B' },
 ]
 
 export default function DroneSpray() {
@@ -55,15 +55,14 @@ export default function DroneSpray() {
 
   const exportCoords = () => {
     const rows = ['ID,X,Y,Spray_Target',
-      ...weedPoints.map((p, i) => `${i + 1},${p.x},${p.y},true`)
-    ].join('\n')
+      ...weedPoints.map((p, i) => `${i + 1},${p.x},${p.y},true`)].join('\n')
     const a = document.createElement('a')
     a.href = URL.createObjectURL(new Blob([rows], { type: 'text/csv' }))
     a.download = 'drone_coordinates.csv'; a.click()
   }
 
   return (
-    <div className="p-6 space-y-4">
+    <div className="p-5 space-y-4">
       <PageHeader
         title="Drone Spray Planning"
         subtitle="AI-optimized greedy TSP path with real-time simulation"
@@ -77,124 +76,92 @@ export default function DroneSpray() {
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        {/* Map — 2/3 width */}
+        {/* Map */}
         <GlassCard className="lg:col-span-2" noPad>
-          <div className="flex items-center justify-between p-4 pb-0">
-            <p className="text-white font-semibold text-sm">Field Spray Map</p>
+          <div className="flex items-center justify-between px-5 py-3.5 border-b"
+            style={{ borderColor: 'rgba(56,189,248,0.1)' }}>
+            <p className="card-title">Field Spray Map</p>
             <div className="flex gap-2">
-              <motion.button
-                whileTap={{ scale: 0.95 }}
-                onClick={startSim}
-                disabled={simulating}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs btn-primary disabled:opacity-40"
-              >
+              <motion.button whileTap={{ scale: 0.95 }} onClick={startSim} disabled={simulating}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs btn-primary disabled:opacity-40">
                 <Play className="w-3.5 h-3.5" /> Start Simulation
               </motion.button>
               <motion.button whileTap={{ scale: 0.95 }} onClick={reset}
-                className="w-7 h-7 rounded-lg btn-ghost flex items-center justify-center">
+                className="w-8 h-8 rounded-lg btn-ghost flex items-center justify-center">
                 <RotateCcw className="w-3.5 h-3.5" />
               </motion.button>
             </div>
           </div>
 
-          <div
-            className="relative m-4 rounded-xl overflow-hidden"
+          <div className="relative m-4 rounded-2xl overflow-hidden"
             style={{
               height: 340,
-              background: 'linear-gradient(135deg, #030e07 0%, #052a16 60%, #040c08 100%)',
-              border: '1px solid rgba(16,185,129,0.12)',
-            }}
-          >
+              background: 'linear-gradient(135deg, #050e18 0%, #071b2a 60%, #060f16 100%)',
+              border: '1px solid rgba(56,189,248,0.1)',
+            }}>
             {/* Grid */}
-            <svg className="absolute inset-0 w-full h-full" style={{ opacity: 0.15 }}>
+            <svg className="absolute inset-0 w-full h-full" style={{ opacity: 0.12 }}>
               {[20,40,60,80].map(v => (
                 <g key={v}>
-                  <line x1={`${v}%`} y1="0" x2={`${v}%`} y2="100%" stroke="#10b981" strokeWidth="0.5" strokeDasharray="3,5" />
-                  <line x1="0" y1={`${v}%`} x2="100%" y2={`${v}%`} stroke="#10b981" strokeWidth="0.5" strokeDasharray="3,5" />
+                  <line x1={`${v}%`} y1="0" x2={`${v}%`} y2="100%" stroke="#38BDF8" strokeWidth="0.5" strokeDasharray="3,6" />
+                  <line x1="0" y1={`${v}%`} x2="100%" y2={`${v}%`} stroke="#38BDF8" strokeWidth="0.5" strokeDasharray="3,6" />
                 </g>
               ))}
             </svg>
 
             <svg className="absolute inset-0 w-full h-full">
-              {/* Future path */}
               {!completed && sprayPath.slice(droneIdx).map((p, i, arr) => {
                 if (i === 0) return null
                 const prev = arr[i - 1]
-                return (
-                  <line key={`f${i}`}
-                    x1={`${prev.x}%`} y1={`${prev.y}%`}
-                    x2={`${p.x}%`}    y2={`${p.y}%`}
-                    stroke="#10b981" strokeWidth="1" strokeDasharray="4,6" opacity="0.18"
-                  />
-                )
+                return <line key={`f${i}`} x1={`${prev.x}%`} y1={`${prev.y}%`} x2={`${p.x}%`} y2={`${p.y}%`}
+                  stroke="#38BDF8" strokeWidth="1" strokeDasharray="4,6" opacity="0.15" />
               })}
-
-              {/* Completed path */}
               {sprayPath.slice(0, droneIdx + 1).map((p, i) => {
                 if (i === 0) return null
                 const prev = sprayPath[i - 1]
-                return (
-                  <motion.line key={i}
-                    initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                    x1={`${prev.x}%`} y1={`${prev.y}%`}
-                    x2={`${p.x}%`}    y2={`${p.y}%`}
-                    stroke="#10b981" strokeWidth="2"
-                    strokeDasharray="6,3"
-                    style={{ filter: 'drop-shadow(0 0 3px rgba(16,185,129,0.6))' }}
-                  />
-                )
+                return <motion.line key={i} initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+                  x1={`${prev.x}%`} y1={`${prev.y}%`} x2={`${p.x}%`} y2={`${p.y}%`}
+                  stroke="#22C55E" strokeWidth="2" strokeDasharray="6,3"
+                  style={{ filter: 'drop-shadow(0 0 3px rgba(34,197,94,0.6))' }} />
               })}
-
-              {/* Weed targets */}
               {weedPoints.map((p, i) => (
                 <g key={i}>
-                  <circle cx={`${p.x}%`} cy={`${p.y}%`} r="7"
-                    fill="rgba(239,68,68,0.15)" stroke="#ef4444" strokeWidth="1.5"
-                    style={{ filter: 'drop-shadow(0 0 4px rgba(239,68,68,0.4))' }}
-                  />
-                  <circle cx={`${p.x}%`} cy={`${p.y}%`} r="2.5" fill="#ef4444" />
+                  <circle cx={`${p.x}%`} cy={`${p.y}%`} r="8"
+                    fill="rgba(239,68,68,0.12)" stroke="#EF4444" strokeWidth="1.5"
+                    style={{ filter: 'drop-shadow(0 0 4px rgba(239,68,68,0.4))' }} />
+                  <circle cx={`${p.x}%`} cy={`${p.y}%`} r="2.5" fill="#EF4444" />
                 </g>
               ))}
-
-              {/* Drone */}
-              <motion.g
-                animate={{ x: `${dronePos.x}%`, y: `${dronePos.y}%` }}
-                transition={{ duration: 0.55, ease: 'easeInOut' }}
-              >
-                <circle cx="0" cy="0" r="12"
-                  fill="rgba(16,185,129,0.15)" stroke="#10b981" strokeWidth="1.5"
-                  style={{ filter: 'drop-shadow(0 0 6px rgba(16,185,129,0.6))' }}
-                />
+              <motion.g animate={{ x: `${dronePos.x}%`, y: `${dronePos.y}%` }}
+                transition={{ duration: 0.55, ease: 'easeInOut' }}>
+                <circle cx="0" cy="0" r="13"
+                  fill="rgba(56,189,248,0.12)" stroke="#38BDF8" strokeWidth="1.5"
+                  style={{ filter: 'drop-shadow(0 0 6px rgba(56,189,248,0.6))' }} />
                 <text x="-7" y="5" fontSize="13">🚁</text>
               </motion.g>
             </svg>
 
-            {/* Legend */}
             <div className="absolute bottom-3 left-3 flex gap-4 text-[10px]">
               <div className="flex items-center gap-1.5">
                 <div className="w-2 h-2 rounded-full bg-red-500" />
-                <span className="text-emerald-700">Target</span>
+                <span style={{ color: '#475569' }}>Target</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <div className="w-4 h-0.5 bg-emerald-500 rounded" />
-                <span className="text-emerald-700">Spray Path</span>
+                <div className="w-4 h-0.5 rounded" style={{ background: '#22C55E' }} />
+                <span style={{ color: '#475569' }}>Spray Path</span>
               </div>
             </div>
 
-            {/* Complete overlay */}
             <AnimatePresence>
               {completed && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.85 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  className="absolute inset-0 flex items-center justify-center backdrop-blur-sm"
-                >
+                  className="absolute inset-0 flex items-center justify-center backdrop-blur-sm">
                   <div className="text-center px-8 py-5 rounded-2xl"
-                    style={{ background: 'rgba(4,14,10,0.85)', border: '1px solid rgba(16,185,129,0.3)' }}>
+                    style={{ background: 'rgba(7,27,42,0.9)', border: '1px solid rgba(34,197,94,0.35)' }}>
                     <div className="text-2xl mb-2">✅</div>
-                    <p className="text-emerald-300 font-bold">Spray Mission Complete</p>
-                    <p className="text-emerald-700 text-xs mt-1">All {weedPoints.length} targets covered</p>
+                    <p className="font-bold" style={{ color: '#22C55E' }}>Spray Mission Complete</p>
+                    <p className="text-xs mt-1" style={{ color: '#475569' }}>All {weedPoints.length} targets covered</p>
                   </div>
                 </motion.div>
               )}
@@ -204,44 +171,35 @@ export default function DroneSpray() {
 
         {/* Side panel */}
         <div className="flex flex-col gap-3">
-          {/* Metric cards */}
           {specs.map((s, i) => (
             <GlassCard key={s.label} delay={0.06 + i * 0.06}>
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-                  style={{ background: `${s.color}15`, border: `1px solid ${s.color}30` }}>
-                  <s.icon className="w-4 h-4" style={{ color: s.color }} />
+                <div className="w-10 h-10 rounded-2xl flex items-center justify-center flex-shrink-0"
+                  style={{ background: `${s.color}14`, border: `1px solid ${s.color}28`, boxShadow: `0 0 12px ${s.color}20` }}>
+                  <s.icon style={{ width: 18, height: 18, color: s.color }} />
                 </div>
                 <div>
                   <p className="section-title">{s.label}</p>
-                  <p className="text-white font-bold text-base leading-tight mt-0.5">{s.value}</p>
+                  <p className="font-bold text-base mt-0.5" style={{ color: '#F8FAFC' }}>{s.value}</p>
                 </div>
               </div>
             </GlassCard>
           ))}
 
-          {/* Drone specs */}
           <GlassCard delay={0.3}>
-            <p className="text-emerald-400 text-xs font-semibold mb-3">Drone Specifications</p>
-            {[
-              ['Model',      'DJI Agras T40'],
-              ['Speed',      '7 m/s'],
-              ['Spray Rate', '8 L/min'],
-              ['Battery',    '94%'],
-              ['Altitude',   '3–5 m'],
-            ].map(([k, v]) => (
+            <p className="section-title mb-3" style={{ color: '#38BDF8' }}>Drone Specifications</p>
+            {[['Model','DJI Agras T40'],['Speed','7 m/s'],['Spray Rate','8 L/min'],['Battery','94%'],['Altitude','3–5 m']].map(([k,v]) => (
               <div key={k} className="flex justify-between items-center py-1.5"
-                style={{ borderBottom: '1px solid rgba(16,185,129,0.07)' }}>
-                <span className="text-emerald-800 text-xs">{k}</span>
-                <span className="text-emerald-300 text-xs font-medium">{v}</span>
+                style={{ borderBottom: '1px solid rgba(56,189,248,0.07)' }}>
+                <span className="text-xs" style={{ color: '#475569' }}>{k}</span>
+                <span className="text-xs font-semibold" style={{ color: '#94A3B8' }}>{v}</span>
               </div>
             ))}
           </GlassCard>
 
-          {/* Coordinates table */}
-          <GlassCard delay={0.35}>
+          <GlassCard delay={0.36}>
             <div className="flex items-center justify-between mb-3">
-              <p className="text-white font-semibold text-xs">Target Coordinates</p>
+              <p className="card-title text-xs">Target Coordinates</p>
               <motion.button whileTap={{ scale: 0.95 }} onClick={exportCoords}
                 className="flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] btn-primary">
                 <Download className="w-3 h-3" /> CSV
@@ -250,21 +208,16 @@ export default function DroneSpray() {
             <div className="overflow-y-auto" style={{ maxHeight: 160 }}>
               <table className="w-full text-[10px]">
                 <thead>
-                  <tr style={{ borderBottom: '1px solid rgba(16,185,129,0.1)' }}>
-                    <th className="py-1 px-1 text-left section-title">ID</th>
-                    <th className="py-1 px-1 text-left section-title">X</th>
-                    <th className="py-1 px-1 text-left section-title">Y</th>
+                  <tr style={{ borderBottom: '1px solid rgba(56,189,248,0.1)' }}>
+                    {['ID','X','Y'].map(h => <th key={h} className="py-1 px-1 text-left section-title">{h}</th>)}
                   </tr>
                 </thead>
                 <tbody>
                   {weedPoints.map((p, i) => (
-                    <tr key={i} style={{ borderBottom: '1px solid rgba(16,185,129,0.05)' }}
-                      onMouseEnter={e => e.currentTarget.style.background = 'rgba(16,185,129,0.05)'}
-                      onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
-                    >
-                      <td className="py-1 px-1 text-emerald-500 font-mono">#{i + 1}</td>
-                      <td className="py-1 px-1 text-emerald-200 tabular-nums">{p.x}</td>
-                      <td className="py-1 px-1 text-emerald-200 tabular-nums">{p.y}</td>
+                    <tr key={i} className="tr-hover" style={{ borderBottom: '1px solid rgba(56,189,248,0.05)' }}>
+                      <td className="py-1 px-1 font-mono font-semibold" style={{ color: '#38BDF8' }}>#{i + 1}</td>
+                      <td className="py-1 px-1 tabular-nums" style={{ color: '#CBD5E1' }}>{p.x}</td>
+                      <td className="py-1 px-1 tabular-nums" style={{ color: '#CBD5E1' }}>{p.y}</td>
                     </tr>
                   ))}
                 </tbody>
